@@ -1,0 +1,232 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3b">
+<title>For My Sister by Heart ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101b3b;--navy2:#192c55;--blue:#d8e9f8;--blue2:#aecce8;
+  --pink:#f3a2c1;--rose:#cf6f98;--paper:#fffaf5;--ink:#26395e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--navy);color:#f7f2fa;font-family:"DM Sans",sans-serif}
+button{font:inherit;cursor:pointer}
+.page{width:min(1120px,calc(100% - 28px));margin:auto;padding:22px 0 55px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#c8d9f2;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.topbar .tag{border:1px solid #a9c8eb66;border-radius:30px;padding:8px 12px}
+.hero{text-align:center;padding:46px 12px 24px;position:relative}
+.kicker{color:#f4b4cc;letter-spacing:.28em;font-size:11px;text-transform:uppercase;font-weight:700}
+h1{font:500 clamp(42px,8vw,76px)/.98 "Playfair Display",serif;margin:17px 0 13px;color:#fff7fb}
+h1 em{color:var(--pink)}
+.hero-copy{max-width:590px;margin:0 auto;color:#c5d6ef;line-height:1.8;font-size:15px}
+.hero-bottom{font:600 21px "Caveat",cursive;color:#f4bfd3;margin-top:5px}
+.stars{position:absolute;color:#e9f3ff;font-size:20px;animation:twinkle 2.8s infinite;text-shadow:0 0 13px white}
+.s1{left:9%;top:23%}.s2{right:10%;top:31%;animation-delay:.8s}.s3{left:17%;bottom:12%;animation-delay:1.3s}.s4{right:16%;bottom:13%;animation-delay:.4s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+.bouquet{height:270px;display:flex;align-items:center;justify-content:center;gap:clamp(0px,4vw,30px);perspective:900px;margin:12px auto 0}
+.lily{width:135px;height:240px;position:relative;filter:drop-shadow(0 15px 12px #03081777);animation:sway 5s ease-in-out infinite}
+.lily:nth-child(2){transform:scale(1.15) translateY(-8px);z-index:2;animation-delay:-1.5s}
+.lily:nth-child(3){animation-delay:-3s}
+.stem{position:absolute;left:65px;top:112px;height:130px;width:5px;border-radius:8px;background:linear-gradient(90deg,#356d58,#a1c58c,#356d58);transform:rotate(3deg);transform-origin:top}
+.leaf{position:absolute;left:65px;top:175px;width:55px;height:23px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#b5d49c,#3e8065);transform:rotate(-25deg)}
+.leaf.second{left:18px;top:199px;transform:rotate(205deg) scale(.8)}
+.bloom{position:absolute;left:67px;top:108px;transform-style:preserve-3d;animation:bloom 7s ease-in-out infinite}
+.petal{position:absolute;width:42px;height:100px;left:-21px;top:-94px;border-radius:55% 55% 46% 46%;transform-origin:50% 94%;background:linear-gradient(90deg,#b94f80,#f4b4cc 35%,#fff0f5 50%,#ef9bb9 72%,#b94f80);box-shadow:inset 4px 0 8px #fff9,inset -4px -7px 10px #9f3f6740}
+.petal:nth-child(1){transform:rotate(0deg)}.petal:nth-child(2){transform:rotate(60deg)}.petal:nth-child(3){transform:rotate(120deg)}.petal:nth-child(4){transform:rotate(180deg)}.petal:nth-child(5){transform:rotate(240deg)}.petal:nth-child(6){transform:rotate(300deg)}
+.petal.inner{width:30px;height:72px;left:-15px;top:-66px;background:linear-gradient(90deg,#dc7ca1,#fff2f6 50%,#e68baa);z-index:2}
+.petal.inner:nth-child(7){transform:rotate(30deg)}.petal.inner:nth-child(8){transform:rotate(150deg)}.petal.inner:nth-child(9){transform:rotate(270deg)}
+.center{position:absolute;z-index:4;left:-6px;top:-8px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4b4,#d49a39 65%,#85531f)}
+@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:3deg}}
+@keyframes bloom{0%,100%{transform:rotateY(-8deg)}50%{transform:rotateY(8deg)}}
+.board-wrap{margin:12px auto 0;padding:13px;border:1px solid #b9d7f477;border-radius:18px;background:#d9e9f8;box-shadow:0 22px 55px #03091d80}
+.checkerboard{padding:22px;background-color:#dceafa;background-image:linear-gradient(45deg,#b6d0ec 25%,transparent 25%),linear-gradient(-45deg,#b6d0ec 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#b6d0ec 75%),linear-gradient(-45deg,transparent 75%,#b6d0ec 75%);background-size:44px 44px;background-position:0 0,0 22px,22px -22px,-22px 0;border-radius:8px}
+.board-heading{text-align:center;color:#26395e;font:600 29px "Caveat",cursive;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:680px;margin:auto}
+.tile{border:3px solid #243b67;background:#fdf9f5;color:#23375e;min-height:150px;box-shadow:5px 6px 0 #253a62;border-radius:4px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:7px 10px 0 #253a62}
+.tile .symbol{font-size:39px;line-height:1}
+.tile .tile-label{font:600 21px "Caveat",cursive}
+.tile small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6a7c9c}
+.mini-vinyl{width:75px;height:75px;border-radius:50%;background:repeating-radial-gradient(circle,#101a34 0 3px,#28395d 4px 6px);display:grid;place-items:center;box-shadow:0 3px 8px #0003}
+.mini-vinyl:after{content:"♡";display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#efacc5;color:#843e60}
+.lily-icon{font-size:61px;filter:drop-shadow(2px 3px 2px #9e6382)}
+.check-list{font:17px "Caveat",cursive;text-align:left;line-height:1.55}
+.check-list span{display:block}
+.cake-icon{font-size:57px;filter:drop-shadow(0 3px 3px #aaa)}
+.panel{display:none;background:var(--paper);color:var(--ink);max-width:780px;margin:18px auto 0;padding:22px;border:3px solid #243b67;box-shadow:5px 6px 0 #253a62;animation:appear .35s ease both}
+.panel.open{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panel h2{font:600 29px "Caveat",cursive;color:#a64e78;margin:0 0 8px}
+.panel p{line-height:1.7}
+.panel-close{float:right;border:0;background:#e7eff9;color:#26395e;border-radius:50%;width:30px;height:30px;font-size:18px}
+.envelope{width:165px;height:105px;margin:20px auto 12px;background:#e9b6c9;position:relative;cursor:pointer;box-shadow:0 5px 12px #0002;border-radius:3px}
+.envelope:before{content:"";position:absolute;inset:0;background:#f8d7e3;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform .45s;z-index:2}
+.envelope:after{content:"♡";position:absolute;left:calc(50% - 12px);top:39px;color:#a34b73;font-size:24px;z-index:3}
+.envelope.open:before{transform:rotateX(180deg)}
+.letter{display:none;max-width:540px;margin:12px auto;padding:20px;background:#fff;border:1px solid #e9d4dc;text-align:left;font:22px/1.45 "Caveat",cursive;color:#67465a}
+.letter.open{display:block}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.photo-slot{background:#dceafa;border:6px solid white;box-shadow:0 3px 9px #0002;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;color:#536b8f;font:18px "Caveat",cursive}
+.photo-slot img{width:100%;height:100%;object-fit:cover}
+.note{font:21px "Caveat",cursive;color:#a34e76}
+.music-disc{width:130px;height:130px;border-radius:50%;margin:18px auto;background:repeating-radial-gradient(circle,#0c1732 0 4px,#24385f 5px 8px);display:grid;place-items:center;box-shadow:0 6px 13px #0003}
+.music-disc:after{content:"♡";display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#f0afc8;color:#7b3b5c}
+.action{border:0;background:#243b67;color:white;padding:11px 18px;border-radius:30px}
+.wish{text-align:center;padding:38px 10px 10px}
+.wish h2{font:italic 500 36px "Playfair Display",serif;color:#f3b2cb}
+.wish p{color:#c5d6ef;line-height:1.7}
+.footer{text-align:center;color:#a9bfdf;font-size:12px;letter-spacing:.1em;margin-top:28px}
+@media(max-width:600px){.page{width:calc(100% - 18px)}.hero{padding-top:36px}.bouquet{height:230px;gap:0}.lily{transform:scale(.78);margin:0 -13px}.lily:nth-child(2){transform:scale(.92)}.checkerboard{padding:12px}.grid{gap:10px}.tile{min-height:130px;padding:8px}.tile .tile-label{font-size:18px}.board-wrap{padding:8px}.panel{padding:16px}.stars{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar"><span>✦ made with love</span><span class="tag">a little gift for you ♡</span></div>
+
+  <header class="hero">
+    <span class="stars s1">✧</span><span class="stars s2">✦</span>
+    <span class="stars s3">✧</span><span class="stars s4">✦</span>
+    <div class="kicker">to my favourite human</div>
+    <h1>My sister<br><em>by heart</em> ♡</h1>
+    <p class="hero-copy">Not sisters by blood, but sisters by soul. I made you a tiny corner of the universe, filled with little things that remind me of you.</p>
+
+    <div class="bouquet" aria-label="Pink lily bouquet">
+      <div class="lily"><div class="stem"></div><div class="leaf"></div><div class="leaf second"></div><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal inner"></i><i class="petal inner"></i><i class="petal inner"></i><i class="center"></i></div></div>
+      <div class="lily"><div class="stem"></div><div class="leaf"></div><div class="leaf second"></div><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal inner"></i><i class="petal inner"></i><i class="petal inner"></i><i class="center"></i></div></div>
+      <div class="lily"><div class="stem"></div><div class="leaf"></div><div class="leaf second"></div><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal inner"></i><i class="petal inner"></i><i class="petal inner"></i><i class="center"></i></div></div>
+    </div>
+    <div class="hero-bottom">a bouquet for the prettiest soul 🌷</div>
+  </header>
+
+  <section class="board-wrap">
+    <div class="checkerboard">
+      <h2 class="board-heading">♡ open your little surprises ♡</h2>
+      <div class="grid">
+        <button class="tile" data-panel="music">
+          <div class="mini-vinyl"></div><span class="tile-label">Our little soundtrack</span><small>tap to open</small>
+        </button>
+        <button class="tile" data-panel="flowers">
+          <div class="lily-icon">🌷</div><span class="tile-label">Flowers for you</span><small>tap to open</small>
+        </button>
+        <button class="tile" data-panel="memories">
+          <div class="symbol">📷</div><span class="tile-label">Little memories</span><small>tap to open</small>
+        </button>
+        <button class="tile" data-panel="checklist">
+          <div class="check-list"><span>☑ laugh lots</span><span>☑ dream big</span><span>☑ stay lovely</span></div><span class="tile-label">A list for you</span>
+        </button>
+        <button class="tile" data-panel="cake">
+          <div class="cake-icon">🎂</div><span class="tile-label">A sweet wish</span><small>tap to open</small>
+        </button>
+        <button class="tile" data-panel="letter">
+          <div class="symbol">💌</div><span class="tile-label">A letter for you</span><small>tap to open</small>
+        </button>
+      </div>
+
+      <section class="panel" id="music">
+        <button class="panel-close" aria-label="Close">×</button>
+        <h2>Our little soundtrack ♡</h2>
+        <div class="music-disc"></div>
+        <p>Add your song here: replace <code>YOUR-SONG-LINK</code> in the code with a music or audio link.</p>
+        <audio id="song" controls style="width:min(100%,420px)"></audio>
+      </section>
+
+      <section class="panel" id="flowers">
+        <button class="panel-close" aria-label="Close">×</button>
+        <h2>A bouquet that never fades</h2>
+        <p class="note">Pink lilies for your soft heart, your brave soul, and the way you make ordinary days feel special.</p>
+        <div style="font-size:55px">🌸 💗 🌷 💗 🌸</div>
+        <p>If I could, I'd leave fresh flowers at your door every day.</p>
+      </section>
+
+      <section class="panel" id="memories">
+        <button class="panel-close" aria-label="Close">×</button>
+        <h2>Our little memories</h2>
+        <p>Replace these three placeholders with your favourite pictures. Put your photos in the same GitHub repository and use their filenames below.</p>
+        <div class="photo-grid">
+          <div class="photo-slot">your photo 1 ♡</div>
+          <div class="photo-slot">your photo 2 ♡</div>
+          <div class="photo-slot">your photo 3 ♡</div>
+        </div>
+        <p class="note">Every little moment with you is a keepsake.</p>
+      </section>
+
+      <section class="panel" id="checklist">
+        <button class="panel-close" aria-label="Close">×</button>
+        <h2>A tiny list of things I wish for you</h2>
+        <p class="note">☑ days full of laughter<br>☑ dreams that come true<br>☑ people who love you gently<br>☑ confidence in every step<br>☑ endless reasons to smile<br>☑ never forgetting how special you are</p>
+      </section>
+
+      <section class="panel" id="cake">
+        <button class="panel-close" aria-label="Close">×</button>
+        <h2>A sweet wish, just for you</h2>
+        <div style="font-size:75px">🎂</div>
+        <p>Make a wish, beautiful girl. I hope this year brings you more happiness than you can imagine. ♡</p>
+        <button class="action" id="wishButton">Make a wish ✨</button>
+        <p id="wishMessage" class="note" hidden>Your wish is on its way. Keep shining! 💗</p>
+      </section>
+
+      <section class="panel" id="letter">
+        <button class="panel-close" aria-label="Close">×</button>
+        <h2>A letter from me to you</h2>
+        <p>Tap the envelope to open your letter.</p>
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open letter"></div>
+        <div class="letter" id="letterPaper">
+          To my sister by heart,<br><br>
+          You may not be my sister by blood, but you are family in every way that matters. Thank you for every laugh, every memory, and every time you made life feel a little lighter. I hope you never forget how loved, valued, and special you are.<br><br>
+          No matter where life takes us, you'll always have a place in my heart. I love you endlessly. ♡
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="wish">
+    <h2>Keep blooming, always ♡</h2>
+    <p>May life be gentle with you, may your dreams find their way to you,<br>and may you always know how much you mean to me.</p>
+  </section>
+  <footer class="footer">MADE WITH LOVE · YOUR SISTER BY HEART ♡</footer>
+</main>
+
+<script>
+document.querySelectorAll(".tile").forEach(tile=>{
+  tile.addEventListener("click",()=>{
+    const selected=document.getElementById(tile.dataset.panel);
+    document.querySelectorAll(".panel").forEach(panel=>panel.classList.remove("open"));
+    selected.classList.add("open");
+    selected.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+});
+
+document.querySelectorAll(".panel-close").forEach(button=>{
+  button.addEventListener("click",()=>button.closest(".panel").classList.remove("open"));
+});
+
+const envelope=document.getElementById("envelope");
+const letter=document.getElementById("letterPaper");
+function toggleLetter(){
+  envelope.classList.toggle("open");
+  letter.classList.toggle("open");
+}
+envelope.addEventListener("click",toggleLetter);
+envelope.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();toggleLetter();}
+});
+
+document.getElementById("wishButton").addEventListener("click",()=>{
+  document.getElementById("wishMessage").hidden=false;
+});
+</script>
+</body>
+</html>'''
+
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out} — {out.stat().st_size:,} bytes")
